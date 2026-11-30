@@ -91,6 +91,7 @@ button:focus-visible {
 
 .dropdown {
   position: relative;
+  display: inline-block;
 }
 
 .dropdown-menu {
@@ -98,6 +99,8 @@ button:focus-visible {
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
+  min-width: 100%;
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
