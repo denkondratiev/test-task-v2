@@ -21,7 +21,7 @@ export default function App() {
           value={value}
           onChange={setValue}
         />
-        <p className={"card-description"}>
+        <p className="card-description">
         Lorem ipsum dolor sit amet,
          supra mutationem signate. 
         Nunc porta pulvinar lorem, a molestie elit vulputate nec. Maecenas vulputate fringilla
