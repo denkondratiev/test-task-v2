@@ -23,7 +23,6 @@ button {
   padding: 0.5rem 1.25rem;
   border: 2px solid currentColor;
   border-radius: 6px;
-  background: transparent;
   color: inherit;
   cursor: pointer;
   position: relative;
@@ -43,15 +42,18 @@ button {
     background: transparent;
   }
 
+  &:hover::after {
+    background: rgba(255, 212, 59, 0.2);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
   span {
     font-size: 14px;
     font-weight: bold;
-  }
-
-  &:hover {
-    &::after {
-      background: rgba(255, 212, 59, 0.2);
-    }
   }
 }
 
@@ -86,11 +88,6 @@ button {
   text-align: left;
 }
 
-button:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-
 .dropdown {
   position: relative;
   display: inline-block;
@@ -110,19 +107,19 @@ button:focus-visible {
   border: 2px solid currentColor;
   border-radius: 6px;
   z-index: 1;
-}
 
-.dropdown-menu.up {
-  top: auto;
-  bottom: 100%;
-  margin: 0 0 4px;
-}
+  &.up {
+    top: auto;
+    bottom: 100%;
+    margin: 0 0 4px;
+  }
 
-.dropdown-menu li {
-  padding: 0.25rem 1.25rem;
-  cursor: pointer;
-}
+  li {
+    padding: 0.25rem 1.25rem;
+    cursor: pointer;
 
-.dropdown-menu li:hover {
-  background: rgba(255, 212, 59, 0.2);
+    &:hover {
+      background: rgba(255, 212, 59, 0.2);
+    }
+  }
 }
