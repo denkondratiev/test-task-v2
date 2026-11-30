@@ -5,7 +5,7 @@ import Dropdown from './Dropdown';
 const OPTIONS = ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5'];
 
 export default function App() {
-  const [value, setValue] = useState('Option 1');
+  const [value, setValue] = useState(OPTIONS[0]);
 
   const selectNextOption = () => setValue((current) => {
     return OPTIONS[(OPTIONS.indexOf(current) + 1) % OPTIONS.length];
