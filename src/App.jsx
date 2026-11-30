@@ -2,9 +2,14 @@ import { useState } from 'react';
 import { greeting } from './Greeting';
 import Dropdown from './Dropdown';
 
+const OPTIONS = ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5'];
+
 export default function App() {
-  const [count, setCount] = useState(1);
   const [value, setValue] = useState('Option 1');
+
+  const selectNextOption = () => setValue((current) => {
+    return OPTIONS[(OPTIONS.indexOf(current) + 1) % OPTIONS.length];
+  });
 
   return (
     <>
@@ -12,7 +17,7 @@ export default function App() {
       <div className="card">
         <h2>Card</h2>
         <Dropdown
-          options={['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5']}
+          options={OPTIONS}
           value={value}
           onChange={setValue}
         />
@@ -25,11 +30,11 @@ export default function App() {
           aliquam. 
           Quisque rhoncus elementum sodales. Fusce placerat eros ut gravida rhoncus. Fusce pharetra, leo vitae dapibus faucibus, 
           dolor nisl placerat elit, eget dignissim odio tortor in dolor.</p>
-        <button type="button" onClick={() => {
-          setCount((c) => c + 1);
-          setValue(`Option ${count}`);
-        }}>
-          Option <span>{count}</span> is selected
+        <button
+          type="button"
+          onClick={selectNextOption}
+        >
+          <span>{value}</span> is selected
         </button>
       </div>
     </>
