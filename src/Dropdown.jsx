@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react';
 import useClickOutside from './hooks/useClickOutside';
 import useEscapeKey from './hooks/useEscapeKey';
+import useDropUp from './hooks/useDropUp';
 
 export default function Dropdown({ options, value, onChange }) {
   const [open, setOpen] = useState(false);
-  const [up, setUp] = useState(false);
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
+  const menuRef = useRef(null);
+
+  const up = useDropUp(open, triggerRef, menuRef);
 
   useClickOutside(rootRef, () => setOpen(false), open);
 
@@ -15,10 +18,7 @@ export default function Dropdown({ options, value, onChange }) {
     triggerRef.current.focus();
   }, open);
 
-  const toggle = () => {
-    if (!open) setUp(window.innerHeight < 500);
-    setOpen((o) => !o);
-  };
+  const toggle = () => setOpen((o) => !o);
 
   const select = (v) => {
     onChange(v);
@@ -31,12 +31,9 @@ export default function Dropdown({ options, value, onChange }) {
         {value} ▾
       </button>
       {open && (
-        <ul className={up ? 'dropdown-menu up' : 'dropdown-menu'}>
+        <ul ref={menuRef} className={`dropdown-menu${up ? ' up' : ''}`}>
           {options.map((v) => (
-            <li
-              key={v}
-              onClick={select}
-            >
+            <li key={v} onClick={() => select(v)}>
               {v}
             </li>
           ))}
